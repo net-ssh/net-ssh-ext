@@ -5,7 +5,7 @@ require 'rake/testtask'
 NATIVE_PLATFORMS = %w[
   x86_64-linux-gnu aarch64-linux-gnu x86_64-linux-musl aarch64-linux-musl x86_64-darwin arm64-darwin x64-mingw-ucrt
 ].freeze
-NATIVE_RUBIES = ['~> 3.3', '~> 4.0.0'].freeze
+NATIVE_RUBIES = ['~> 3.3', '~> 4.0'].freeze
 VENDORED_NOTICES = 'VENDORED-NOTICES.txt'.freeze
 
 Rake::ExtensionTask.new('net_ssh_ext') do |ext|

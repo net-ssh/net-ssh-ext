@@ -30,7 +30,7 @@ Each native piece is one C file plus one Ruby file (`ext/net_ssh_ext/mlkem768.c`
 
 ## Precompiled gems
 
-Releases include precompiled gems for Ruby 3.3, 3.4 and 4.0 on Linux (glibc and musl; x86_64 and aarch64), macOS
+Releases include precompiled gems for Ruby 3.3, 3.4, 4.0 and 4.1 on Linux (glibc and musl; x86_64 and aarch64), macOS
 (x86_64 and arm64) and Windows (x64-mingw-ucrt). The Linux ones need RubyGems 3.3.22 or newer. Anywhere else, or with
 `gem install net-ssh-ext --platform ruby`, the source gem is compiled, which needs a C compiler.
 
