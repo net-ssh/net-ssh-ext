@@ -50,7 +50,7 @@ jobs:
       matrix:
         cpu: [x86_64, aarch64]
         libc: [{ name: gnu, image: slim }, { name: musl, image: alpine }]
-        ruby: ['3.3', '3.4', '4.0']
+        ruby: ['3.3', '3.4', '4.0', '4.1']
     runs-on: ${{ matrix.cpu == 'aarch64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     steps:
       - uses: actions/checkout@v4
@@ -78,7 +78,7 @@ jobs:
           - { platform: x86_64-darwin, os: macos-15-intel, python: python3 }
           - { platform: arm64-darwin, os: macos-15, python: python3 }
           - { platform: x64-mingw-ucrt, os: windows-2025, python: python }
-        ruby: ['3.3', '3.4', '4.0']
+        ruby: ['3.3', '3.4', '4.0', '4.1']
     runs-on: ${{ matrix.target.os }}
     steps:
       - uses: actions/checkout@v4

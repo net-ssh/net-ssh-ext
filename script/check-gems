@@ -17,7 +17,7 @@ abort "unexpected or missing platforms: #{missing_or_extra.join(', ')}" if missi
 native = specs.reject { |spec| spec.platform.to_s == 'ruby' }
 native.each do |spec|
   abis = spec.files.grep(%r{\Alib/.*/(\d+\.\d+)/net_ssh_ext\.(so|bundle)\z}) { $1 }
-  abort "#{spec.full_name}: extensions for #{abis.inspect}" unless abis.sort == %w[3.3 3.4 4.0]
+  abort "#{spec.full_name}: extensions for #{abis.inspect}" unless abis.sort == %w[3.3 3.4 4.0 4.1]
   abort "#{spec.full_name}: has sources or extensions" if spec.extensions.any? || spec.files.grep(/\.[ch]\z/).any?
-  abort "#{spec.full_name}: ruby #{spec.required_ruby_version}" unless spec.required_ruby_version == Gem::Requirement.new('>= 3.3', '< 4.1.dev')
+  abort "#{spec.full_name}: ruby #{spec.required_ruby_version}" unless spec.required_ruby_version == Gem::Requirement.new('>= 3.3', '< 4.2.dev')
 end
